@@ -2,7 +2,7 @@
 // غيّر بيانات كل أوردر من هنا بس
 // ==========================================
 const CONFIG = {
-  password: "1224",
+  password: "2027",
   lockTitle: "Hi Toty",
   recipient: "Sarsoraaa",
   sender: "Your Person",
