@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas-Letter</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="app-container" id="app">
+  <audio id="song" loop preload="none"></audio>
+  <div class="snowfall" id="snow"></div>
+  <div class="floating-stars" id="stars"></div>
+  <div class="ambient-light ambient-one"></div>
+  <div class="ambient-light ambient-two"></div>
+
+  <button type="button" class="music-control" id="music" hidden></button>
+
+  <section class="lock-screen" id="lock">
+    <div class="lock-content">
+      <div class="lock-icon"><svg class="lucide lucide-lock-keyhole" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </svg><span></span></div>
+      <div class="snowman">
+        <div class="snowman-hat"><span></span></div>
+        <div class="snowman-head">
+          <span class="snowman-eye eye-left"></span><span class="snowman-eye eye-right"></span>
+          <span class="snowman-nose"></span><span class="snowman-smile">⌣</span>
+          <span class="snowman-cheek cheek-left"></span><span class="snowman-cheek cheek-right"></span>
+        </div>
+        <div class="snowman-scarf"><span></span></div>
+        <div class="snowman-body">
+          <span class="snowman-button button-one"></span><span class="snowman-button button-two"></span><span class="snowman-button button-three"></span>
+          <span class="snowman-arm arm-left"></span><span class="snowman-arm arm-right"></span>
+        </div>
+        <span class="snowman-shadow"></span>
+      </div>
+      <span class="eyebrow">A LITTLE CHRISTMAS SURPRISE</span>
+      <h1><span style="display:contents" data-text="lockTitle"></span><br><span class="hello"></span></h1>
+      <p class="lock-description"></p>
+      <form class="password-form" id="form">
+        <label for="christmas-password">ENTER YOUR SECRET PASSWORD</label>
+        <input id="christmas-password" type="password" placeholder="Your secret code..." autocomplete="off">
+        <p class="wrong-password" id="wrong" hidden>That's not the magic key. Try again ♥</p>
+        <button type="submit" class="unlock-button">Unlock Your Surprise <svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></button>
+      </form>
+      <div class="lock-bottom"><svg class="lucide lucide-snowflake" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /> </svg><span>MADE WITH LOVE · 4U CELEBRATIONS</span><svg class="lucide lucide-snowflake" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /> </svg></div>
+    </div>
+  </section>
+
+  <section class="gift-screen" id="giftScreen" hidden>
+    <span class="eyebrow">MERRY CHRISTMAS <span style="display:contents" data-text="year"></span></span>
+    <h1 class="gift-heading">A Gift For<span data-text="recipient"></span></h1>
+    <p class="gift-description"></p>
+    <button type="button" class="gift-box-button" id="gift">
+      <div class="gift-glow"></div>
+      <div class="luxury-gift">
+        <div class="luxury-gift-body">
+          <div class="luxury-gift-front">
+            <div class="luxury-gift-ribbon-vertical"></div><div class="luxury-gift-ribbon-horizontal"></div>
+            <div class="luxury-gift-emblem">✦</div>
+          </div>
+          <div class="luxury-gift-side"></div><div class="luxury-gift-shadow"></div>
+        </div>
+        <div class="luxury-gift-lid"><div class="luxury-lid-ribbon"></div><div class="luxury-lid-highlight"></div></div>
+        <div class="luxury-gift-bow">
+          <div class="luxury-bow-loop bow-left"></div><div class="luxury-bow-loop bow-right"></div>
+          <div class="luxury-bow-knot"></div>
+          <div class="luxury-bow-tail tail-left"></div><div class="luxury-bow-tail tail-right"></div>
+        </div>
+        <div class="luxury-gift-shine"></div>
+      </div>
+      <span class="gift-tap"></span>
+      <span class="gift-sparkle sparkle-a">✦</span><span class="gift-sparkle sparkle-b">✧</span><span class="gift-sparkle sparkle-c">✦</span>
+    </button>
+    <p class="gift-bottom-text">Something special is waiting inside...</p>
+  </section>
+
+  <div class="christmas-experience" id="experience" hidden>
+    <header class="hero-section">
+      <div class="hero-decoration"><span>✧</span><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /> </svg><span>✧</span></div>
+      <span class="eyebrow">A CHRISTMAS MADE FOR YOU</span>
+      <h1>Merry<span>Christmas</span></h1>
+      <p class="hero-recipient">To <span style="display:contents" data-text="recipient"></span></p>
+      <div class="hero-date"><svg class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg><span style="display:contents" data-text="date"></span></div>
+      <button type="button" class="discover-button" id="discover">Discover Your Magic <svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+      <div class="hero-bottom-glow"></div>
+    </header>
+
+    <section class="tree-section" id="christmas-tree-section">
+      <div class="section-heading">
+        <span class="eyebrow">A TREE FULL OF MEMORIES</span>
+        <h2>Our Little<span>Christmas World</span></h2><p></p>
+      </div>
+      <div class="tree-scene">
+        <div class="tree-glow"></div>
+        <div class="tree-star"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /> </svg><span class="star-glow"></span></div>
+        <div class="christmas-tree" id="tree">
+          <div class="tree-layer layer-one"></div><div class="tree-layer layer-two"></div><div class="tree-layer layer-three"></div><div class="tree-layer layer-four"></div>
+          <div class="tree-lights lights-one"></div><div class="tree-lights lights-two"></div><div class="tree-lights lights-three"></div>
+          <span class="tree-decoration decoration-one">✦</span><span class="tree-decoration decoration-two">✧</span><span class="tree-decoration decoration-three">✦</span><span class="tree-decoration decoration-four">✧</span><span class="tree-decoration decoration-five">♥</span>
+          <div class="tree-trunk"></div>
+        </div>
+        <div class="tree-floor"></div><div class="tree-shadow"></div>
+        <p class="tree-caption">Every picture holds a little piece of magic</p>
+      </div>
+      <button type="button" class="memories-button" id="memories"><svg class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg><span>شوف صورنا</span></button>
+      <div class="memories-gallery" id="gallery" hidden></div>
+    </section>
+
+    <section class="letter-section">
+      <div class="letter-decoration">✦</div>
+      <span class="eyebrow">A MESSAGE FROM MY HEART</span>
+      <h2>A Letter<span>Just For You</span></h2>
+      <p>Some feelings are too beautiful to be kept unspoken.</p>
+      <button type="button" class="envelope-button" id="envelope">
+        <div class="envelope">
+          <div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-front"></div>
+          <div class="wax-seal"><svg class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg></div>
+          <div class="envelope-letter"><svg class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg></div>
+        </div>
+        <span>OPEN YOUR LETTER</span>
+      </button>
+    </section>
+
+    <section class="final-section">
+      <div class="final-stars"><svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /> </svg><svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></div>
+      <span class="eyebrow">ONE LAST LITTLE WISH</span>
+      <h2>You Are My<span>Favorite Miracle</span></h2><p></p>
+      <div class="final-heart"><svg class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg></div>
+      <div class="final-date"><svg class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg><span style="display:contents" data-text="date"></span></div>
+    </section>
+
+    <footer class="christmas-footer">
+      <div class="footer-divider"><span></span><svg class="lucide lucide-snowflake" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /> </svg><span></span></div>
+      <p>MADE WITH LOVE</p><h3>4U <span>CELEBRATIONS</span></h3><small>Making Moments Unforgettable.</small>
+    </footer>
+  </div>
+
+  <div class="letter-overlay" id="letter" hidden>
+    <div class="letter-paper">
+      <button type="button" class="letter-close"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+      <div class="letter-top-decoration"><span>✦</span><svg class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg><span>✦</span></div>
+      <p class="letter-date" data-text="date"></p>
+      <h2 data-text="letterTitle"></h2>
+      <div class="letter-divider"><span></span><svg class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg><span></span></div>
+      <button type="button" class="reveal-message" id="reveal"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /> </svg>Read My Letter</button>
+      <div class="letter-message" id="message" hidden></div>
+      <div class="letter-signature"><span>With all my love,</span><strong><span style="display:contents" data-text="sender"></span> ♥</strong></div>
+      <div class="letter-bottom">❄ ❄ ❄</div>
+    </div>
+  </div>
+
+  <div class="photo-modal" id="photoModal" hidden>
+    <button type="button" class="photo-close"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+    <img alt="Our Christmas memory">
+    <p>A little memory, forever in my heart ♥</p>
+  </div>
+</main>
+</body>
+</html>
