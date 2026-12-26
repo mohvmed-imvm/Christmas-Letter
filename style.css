@@ -1,4 +1,3 @@
-
 /* =========================================
    CHRISTMAS WISH - GLOBAL
 ========================================= */
@@ -520,8 +519,8 @@ button {
 }
 
 @keyframes titleReveal {
-  from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-recipient {
@@ -2323,7 +2322,7 @@ button {
   color: #f9f0dc;
   background: #071510;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
@@ -2379,3 +2378,66 @@ a {
 
 /* إضافات للتشغيل بدون React */
 [hidden] { display: none !important; }
+
+/* ========== الأداء (مهم للآيفون) ========== */
+.ambient-light { display: none; }
+.snowflake { box-shadow: none; will-change: transform; }
+.snowman, .luxury-gift, .envelope, .envelope-flap, .tree-layer, .tree-star, .final-heart { filter: none; }
+.gift-box-button:hover .luxury-gift { filter: none; }
+.gift-box-button .gift-glow, .luxury-gift-shadow { filter: none; }
+.luxury-gift-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.4), transparent); }
+.tree-glow, .tree-floor, .tree-shadow, .star-glow, .snowman-shadow, .snowman-cheek, .hero-bottom-glow { filter: none; }
+.tree-glow { background: radial-gradient(closest-side, #b58a43, transparent); opacity: .2; }
+.star-glow { background: radial-gradient(closest-side, #f5ca72, transparent); }
+.tree-floor { background: radial-gradient(closest-side, rgba(230,239,220,.3), transparent); }
+.tree-shadow { background: radial-gradient(closest-side, #d9b66e, transparent); }
+.hero-bottom-glow { display: none; }
+.music-control, .letter-overlay, .photo-modal { backdrop-filter: none; }
+.letter-overlay, .photo-modal { background: rgba(0,0,0,.92); }
+.lock-icon { animation: cuteBeat 2.5s infinite; }
+.gift-box-button, .luxury-gift-shine { animation: none; }
+.paused, .paused * { animation-play-state: paused !important; }
+
+/* ========== حواف ناعمة وشكل كيوت ========== */
+.lock-content h1 span, .gift-heading span { color: #f49ac1; }
+.password-form label { font-size: 11px; color: #f7a8c8; }
+.password-form input {
+  height: 60px; border-radius: 999px; font-size: 18px;
+  border: 2px solid #e986ad; background: rgba(255,182,213,.12);
+  box-shadow: 0 0 0 5px rgba(233,134,173,.12);
+  transition: transform .25s, box-shadow .25s; -webkit-appearance: none;
+}
+.password-form input:focus {
+  border-color: #ffb3d1; transform: scale(1.03);
+  box-shadow: 0 0 0 7px rgba(233,134,173,.28);
+}
+.password-form input::placeholder { color: #d9a9bb; }
+.unlock-button, .reveal-message { border-radius: 999px; }
+.unlock-button { min-height: 58px; color: #fff; font-size: 13px; }
+.unlock-button:active, .reveal-message:active, .discover-button:active, .memories-button:active, .music-control:active { transform: scale(.94); }
+.memory-card { border-radius: 22px; }
+.memory-card img { border-radius: 16px; }
+.letter-paper { border-radius: 30px; }
+.letter-paper::before { border-radius: 22px; }
+.photo-modal img { border-radius: 26px; }
+.luxury-gift-body { border-radius: 16px 16px 30px 30px; }
+.luxury-gift-lid { border-radius: 18px; }
+.luxury-gift-side { display: none; }
+.envelope, .envelope-back, .envelope-front { border-radius: 18px; }
+.envelope-flap { border-radius: 18px 18px 0 0; }
+.envelope-letter { border-radius: 14px; }
+.snowman-hat { border-radius: 16px 16px 4px 4px; }
+
+/* ========== أنيميشن خفيف ========== */
+.lock-content > * { animation: popIn .6s cubic-bezier(.3,1.6,.5,1) backwards; }
+.lock-content > .snowman { animation: snowmanFloat 3.5s ease-in-out infinite; }
+.lock-content > .lock-icon { animation: cuteBeat 2.5s infinite; }
+.lock-content > h1 { animation-delay: .1s; }
+.lock-content > .password-form { animation-delay: .2s; }
+.anim:not(.show) > :is(.eyebrow, h2, p, .section-heading) { opacity: 0; }
+.anim.show > :is(.eyebrow, h2, p, .section-heading) { animation: popIn .7s ease backwards; }
+.memory-card, .letter-paper .reveal-message { animation: popIn .5s ease backwards; }
+.pop-heart { position: fixed; bottom: -30px; z-index: 200; font-size: 26px; pointer-events: none; animation: flyUp 1.8s ease-out both; }
+@keyframes popIn { from { opacity: 0; transform: translateY(20px) scale(.9); } }
+@keyframes cuteBeat { 50% { transform: scale(1.1); } }
+@keyframes flyUp { to { transform: translateY(-80vh) rotate(25deg); opacity: 0; } }
