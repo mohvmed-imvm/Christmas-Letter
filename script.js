@@ -39,20 +39,22 @@ document.querySelectorAll("[data-text]").forEach((el) => {
   el.textContent = CONFIG[el.dataset.text];
 });
 
+const small = matchMedia("(max-width: 700px)").matches;
+
 // التلج
-for (let i = 0; i < 65; i++) {
+for (let i = 0; i < (small ? 18 : 35); i++) {
   const s = make("span", "snowflake", $("snow")).style;
   const size = 2 + Math.random() * 5 + "px";
   s.left = Math.random() * 100 + "%";
   s.animationDuration = 7 + Math.random() * 15 + "s";
-  s.animationDelay = Math.random() * 15 + "s";
+  s.animationDelay = -Math.random() * 22 + "s"; // سالب: التلج يظهر فورًا
   s.width = s.height = size;
   s.opacity = 0.25 + Math.random() * 0.65;
 }
 
 // النجوم
 const sparkle = `<svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg>`;
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < (small ? 6 : 12); i++) {
   $("stars").insertAdjacentHTML("beforeend", sparkle);
   const star = $("stars").lastElementChild;
   star.classList.add("floating-star");
@@ -119,6 +121,7 @@ $("form").onsubmit = (e) => {
     return;
   }
   input.blur();
+  hearts();
   $("lock").hidden = true;
   $("giftScreen").hidden = false;
   window.scrollTo(0, 0);
@@ -128,6 +131,7 @@ $("form").onsubmit = (e) => {
 
 // الهدية
 $("gift").onclick = () => {
+  hearts();
   $("giftScreen").hidden = true;
   $("experience").hidden = false;
   $("music").hidden = false;
@@ -168,3 +172,29 @@ $("reveal").onclick = () => {
 $("letter").onclick = (e) => {
   if (e.target === $("letter") || e.target.closest(".letter-close")) $("letter").hidden = true;
 };
+
+// قلوب بتطير
+function hearts() {
+  for (let i = 0; i < 12; i++) {
+    const h = make("span", "pop-heart", document.body);
+    h.textContent = i % 3 ? "" : "";
+    h.style.left = 5 + Math.random() * 90 + "%";
+    h.style.animationDelay = Math.random() * 0.4 + "s";
+    h.onanimationend = () => h.remove();
+  }
+}
+
+// كيبورد أرقام لو الباسورد أرقام بس
+if (/^\d+$/.test(CONFIG.password)) input.inputMode = "numeric";
+
+// الأقسام تتحرك لما تظهر، وتقف لما تخرج من الشاشة
+const watcher = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    target.classList.toggle("paused", !isIntersecting);
+    if (isIntersecting) target.classList.add("show");
+  });
+});
+document.querySelectorAll(".hero-section, .tree-section, .letter-section, .final-section").forEach((el) => {
+  if (!el.matches(".hero-section")) el.classList.add("anim");
+  watcher.observe(el);
+});
